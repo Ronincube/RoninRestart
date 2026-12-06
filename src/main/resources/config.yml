@@ -1,0 +1,46 @@
+# RoninRestart - https://github.com/Ronincube/RoninRestart
+# Players kicked by a restarting backend wait in a LimboAPI virtual server and are sent back when it is up.
+# Messages use MiniMessage. Placeholders: <seconds> (time waited), <server> (server name).
+# Apply changes with /roninrestart reload (refused while players are waiting).
+
+# Backend servers to watch (names from velocity.toml). Empty list = all servers.
+servers: []
+
+# Kick messages that mean "this server is restarting" (plain text, regex, full match).
+# Paper: "Server closed" on /stop, spigot.yml messages.restart on /restart, translation key on newer versions.
+trigger-message: "(?i)^(server closed|server is restarting|multiplayer\\.disconnect\\.server_shutdown)$"
+
+# Also hold players when the backend drops without a kick message (crash, killed process).
+catch-connection-loss: true
+
+# true: the client keeps showing the last world, frozen (no respawn is sent).
+# false: the player is moved into an empty void world.
+freeze: true
+# Dimension of the void world (only used when freeze is false): OVERWORLD, NETHER, THE_END
+dimension: OVERWORLD
+
+# How often the backend is pinged while players wait.
+check-interval-ms: 3000
+ping-timeout-ms: 2000
+# Wait this long after the first successful ping before sending players back (plugins finish loading).
+join-delay-ms: 3000
+# Extra delay per player, so a full server does not rejoin in the same tick (250 ms -> 4 players per second).
+stagger-ms: 250
+
+# Give up after this many seconds and send the player to fallback-server ("" = disconnect them).
+max-wait-seconds: 300
+fallback-server: ""
+
+# Players with this permission are kicked normally. Empty = nobody bypasses.
+# Careful: players with a "*" wildcard (owners) match any permission you put here.
+bypass-permission: ""
+
+debug: false
+
+messages:
+  waiting-title: "<red>Server is restarting"
+  waiting-subtitle: "<gray>You will be reconnected automatically <dark_gray>(<seconds>s)"
+  connecting-title: "<green>Server is back"
+  connecting-subtitle: "<gray>Reconnecting..."
+  fallback-message: "<red>The server did not come back in time, you were moved to <server>."
+  timeout-kick: "<red>The server did not come back in time. Please reconnect later."

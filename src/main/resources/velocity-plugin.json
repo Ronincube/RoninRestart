@@ -1,0 +1,10 @@
+{
+  "id": "roninrestart",
+  "name": "RoninRestart",
+  "version": "${version}",
+  "description": "Keeps players connected (frozen in place) while a backend server restarts, then sends them back.",
+  "url": "https://github.com/Ronincube/RoninRestart",
+  "authors": ["Ronincube"],
+  "dependencies": [{"id": "limboapi", "optional": false}],
+  "main": "net.ronincube.roninrestart.RoninRestart"
+}
