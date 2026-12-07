@@ -18,7 +18,11 @@ Kicks with any other message (bans, anti-cheat, `/kick`) are passed through unto
 ## Requirements
 
 - Velocity 3.4+ (tested on Velocity 4.2)
-- [LimboAPI](https://github.com/Elytrium/LimboAPI/releases) 1.1.27+ (required, it handles the client protocol versions)
+- [LimboAPI](https://github.com/Elytrium/LimboAPI/releases) 1.1.27+ or 1.2.x (required, it handles the client protocol versions)
+
+## Download
+
+Grab the jar from [Releases](https://github.com/Ronincube/RoninRestart/releases).
 
 ## Install
 
